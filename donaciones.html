@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Donaciones - Agentes de Cambio</title>
+    <!-- SDK de Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary: #1b4f72;
@@ -43,6 +45,7 @@
 
         .btn-register { background: #2980b9; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
         .btn-register:hover { background: #1f618d; }
+        .btn-register:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .progress-container { background: #e2e8f0; border-radius: 4px; height: 8px; overflow: hidden; width: 100%; margin-top: 4px; }
         .progress-bar { background: #27ae60; height: 100%; width: 0%; transition: width 0.3s ease; }
@@ -57,6 +60,7 @@
 
         .btn-submit { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.95rem; }
         .btn-submit:hover { background: #219653; }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .btn-delete { background: #e74c3c; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
         .btn-delete:hover { background: #c0392b; }
@@ -317,10 +321,10 @@
             <div class="progress-text">0% completado</div>
         </div>
 
-        <div class="item-card" data-id="pinol" data-meta="10" data-nombre="pinol">
+        <div class="item-card" data-id="pinol" data-meta="30" data-nombre="pinol">
             <div class="item-info">
                 <span><strong>Pinol</strong> (Pieza)</span>
-                <span class="item-meta-sub">Meta Mensual: 10 | Semanal: 2.5</span>
+                <span class="item-meta-sub">Meta Mensual: 30 | Semanal: 7.5</span>
             </div>
             <div class="input-control">
                 <label>Aportación:</label>
@@ -331,10 +335,10 @@
             <div class="progress-text">0% completado</div>
         </div>
 
-        <div class="item-card" data-id="fabuloso" data-meta="10" data-nombre="fabuloso">
+        <div class="item-card" data-id="fabuloso" data-meta="30" data-nombre="fabuloso">
             <div class="item-info">
                 <span><strong>Fabuloso</strong> (Pieza)</span>
-                <span class="item-meta-sub">Meta Mensual: 10 | Semanal: 2.5</span>
+                <span class="item-meta-sub">Meta Mensual: 30 | Semanal: 7.5</span>
             </div>
             <div class="input-control">
                 <label>Aportación:</label>
@@ -345,10 +349,10 @@
             <div class="progress-text">0% completado</div>
         </div>
 
-        <div class="item-card" data-id="jabon_manos_liquido" data-meta="10" data-nombre="jabón para manos liquido">
+        <div class="item-card" data-id="jabon_manos_liquido" data-meta="30" data-nombre="jabón para manos liquido">
             <div class="item-info">
                 <span><strong>Jabón para manos líquido</strong> (Pieza)</span>
-                <span class="item-meta-sub">Meta Mensual: 10 | Semanal: 2.5</span>
+                <span class="item-meta-sub">Meta Mensual: 30 | Semanal: 7.5</span>
             </div>
             <div class="input-control">
                 <label>Aportación:</label>
@@ -359,10 +363,10 @@
             <div class="progress-text">0% completado</div>
         </div>
 
-        <div class="item-card" data-id="pasta_dental" data-meta="10" data-nombre="pasta dental">
+        <div class="item-card" data-id="pasta_dental" data-meta="30" data-nombre="pasta dental">
             <div class="item-info">
                 <span><strong>Pasta dental</strong> (Pieza)</span>
-                <span class="item-meta-sub">Meta Mensual: 10 | Semanal: 2.5</span>
+                <span class="item-meta-sub">Meta Mensual: 30 | Semanal: 7.5</span>
             </div>
             <div class="input-control">
                 <label>Aportación:</label>
@@ -373,10 +377,10 @@
             <div class="progress-text">0% completado</div>
         </div>
 
-        <div class="item-card" data-id="jabon_trastes_liquido" data-meta="10" data-nombre="jabon para trastes liquido">
+        <div class="item-card" data-id="jabon_trastes_liquido" data-meta="30" data-nombre="jabon para trastes liquido">
             <div class="item-info">
                 <span><strong>Jabón para trastes líquido</strong> (Pieza)</span>
-                <span class="item-meta-sub">Meta Mensual: 10 | Semanal: 2.5</span>
+                <span class="item-meta-sub">Meta Mensual: 30 | Semanal: 7.5</span>
             </div>
             <div class="input-control">
                 <label>Aportación:</label>
@@ -986,10 +990,10 @@
     </div> <!-- FIN CONTENEDOR ARTÍCULOS -->
 
 
-    <!-- NUEVO HISTORIAL DE DONACIONES EN ESPECIE -->
+    <!-- HISTORIAL DE DONACIONES EN ESPECIE -->
     <div style="background: #fdfefe; border: 1px solid #cbd5e1; padding: 20px; border-radius: 8px; margin-top: 25px;">
         <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 10px;">📋 Historial de Entradas (Especie)</h3>
-        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">Aquí se listan todas las aportaciones registradas de artículos.</p>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 10px;">Aquí se listan todas las aportaciones registradas de artículos en Supabase.</p>
         <table id="tablaHistorialEspecie">
             <thead>
                 <tr>
@@ -1000,7 +1004,7 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Se llena automáticamente -->
+                <!-- Se llena automáticamente desde Supabase -->
             </tbody>
         </table>
     </div>
@@ -1029,7 +1033,7 @@
             <input type="file" id="imagenInput" accept="image/*">
         </div>
 
-        <button class="btn-submit" onclick="registrarFinanza()">Registrar Contribución Económica</button>
+        <button class="btn-submit" id="btnRegistrarFinanza" onclick="registrarFinanza()">Registrar Contribución Económica</button>
 
         <h3 style="margin-top: 25px; font-size: 1rem; color: #0e6251;">Suma Total Acumulada:</h3>
         <div class="counter-display">$ <span id="totalDinero">0.00</span> MXN</div>
@@ -1046,13 +1050,18 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Se llena automáticamente con JavaScript -->
+                <!-- Se llena automáticamente desde Supabase -->
             </tbody>
         </table>
     </div>
 </div>
 
 <script>
+    // --- CONFIGURACIÓN DE SUPABASE ---
+    const SUPABASE_URL = 'https://qqcmcvkwbizwzncauzle.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_p40Lgnwk3j5RSb8Ql1_XoQ_dKh0ajhl';
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     // --- BUSCADOR INSTANTÁNEO ---
     function filtrarArticulos() {
         const texto = document.getElementById('inputBuscador').value.toLowerCase();
@@ -1068,7 +1077,6 @@
             }
         });
 
-        // Ocultar títulos de categoría si se busca algo específico
         titulosCat.forEach(titulo => {
             if (texto.trim() !== "") {
                 titulo.style.display = "none";
@@ -1078,11 +1086,10 @@
         });
     }
 
-    // --- REGISTRAR APORTACIÓN EN ESPECIE AL HISTORIAL ---
-    function registrarEspecie(btn, nombreArticulo) {
+    // --- REGISTRAR APORTACIÓN EN ESPECIE EN SUPABASE ---
+    async function registrarEspecie(btn, nombreArticulo) {
         const card = btn.closest('.item-card');
         const id = card.dataset.id;
-        const meta = parseFloat(card.dataset.meta);
         const inputCantidad = card.querySelector('.input-cantidad');
         const cantidadAportada = parseFloat(inputCantidad.value) || 0;
 
@@ -1091,46 +1098,66 @@
             return;
         }
 
-        // Obtener total actual acumulado de ese artículo
-        let totalActual = parseFloat(localStorage.getItem('especie_' + id)) || 0;
-        totalActual += cantidadAportada;
-        localStorage.setItem('especie_' + id, totalActual);
+        btn.disabled = true;
+        const fecha = new Date().toLocaleDateString('es-MX');
 
-        // Guardar en el historial de especie
-        let historialEspecie = JSON.parse(localStorage.getItem('historial_especie')) || [];
-        const fecha = new Date().toLocaleDateString();
-        historialEspecie.push({ articulo: nombreArticulo, cantidad: cantidadAportada, fecha: fecha, idRef: id });
-        localStorage.setItem('historial_especie', JSON.stringify(historialEspecie));
+        const { error } = await _supabase
+            .from('historial_especie')
+            .insert([{
+                articulo: nombreArticulo,
+                cantidad: cantidadAportada,
+                fecha: fecha,
+                id_ref: id
+            }]);
+
+        btn.disabled = false;
+
+        if (error) {
+            console.error('Error al registrar en especie:', error);
+            alert('No se pudo registrar la aportación en Supabase.');
+            return;
+        }
 
         inputCantidad.value = 0;
-        cargarDatosGuardados();
+        await cargarDatosGuardados();
         alert(`¡Registrado con éxito! Se sumaron ${cantidadAportada} a ${nombreArticulo}.`);
     }
 
-    // --- ELIMINAR ENTRADA DEL HISTORIAL DE ESPECIE ---
-    function eliminarEntradaEspecie(index) {
-        let historialEspecie = JSON.parse(localStorage.getItem('historial_especie')) || [];
-        const item = historialEspecie[index];
-
-        if (confirm(`¿Deseas eliminar este registro de ${item.cantidad} de ${item.articulo}? (Se restará del acumulado)`)) {
-            // Restar del total del artículo
-            let totalActual = parseFloat(localStorage.getItem('especie_' + item.idRef)) || 0;
-            totalActual -= item.cantidad;
-            if (totalActual < 0) totalActual = 0;
-            localStorage.setItem('especie_' + item.idRef, totalActual);
-
-            // Borrar del historial
-            historialEspecie.splice(index, 1);
-            localStorage.setItem('historial_especie', JSON.stringify(historialEspecie));
-            cargarDatosGuardados();
+    // --- ELIMINAR ENTRADA DEL HISTORIAL DE ESPECIE EN SUPABASE ---
+    async function eliminarEntradaEspecie(idRegistro, cantidad, articulo) {
+        if (!confirm(`¿Deseas eliminar este registro de ${cantidad} de ${articulo}?`)) {
+            return;
         }
+
+        const { error } = await _supabase
+            .from('historial_especie')
+            .delete()
+            .eq('id', idRegistro);
+
+        if (error) {
+            console.error('Error al eliminar registro de especie:', error);
+            alert('No se pudo eliminar el registro en Supabase.');
+            return;
+        }
+
+        await cargarDatosGuardados();
     }
 
-    // --- GESTIÓN DE FINANZAS Y COMPROBANTES ---
-    function registrarFinanza() {
+    // --- GESTIÓN DE FINANZAS Y COMPROBANTES EN SUPABASE ---
+    function leerArchivoComoBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function registrarFinanza() {
         const montoInput = document.getElementById('montoInput');
         const tipoPago = document.getElementById('tipoPago').value;
         const imagenInput = document.getElementById('imagenInput');
+        const btnSubmit = document.getElementById('btnRegistrarFinanza');
         const monto = parseFloat(montoInput.value);
 
         if (!monto || monto <= 0) {
@@ -1138,48 +1165,81 @@
             return;
         }
 
-        let historial = JSON.parse(localStorage.getItem('historial_finanzas')) || [];
-        const fecha = new Date().toLocaleDateString();
+        btnSubmit.disabled = true;
 
+        let imagenBase64 = null;
         if (imagenInput.files && imagenInput.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                historial.push({ monto: monto, tipo: tipoPago, fecha: fecha, imagen: e.target.result });
-                localStorage.setItem('historial_finanzas', JSON.stringify(historial));
-                limpiarYRecargarFinanzas();
-            };
-            reader.readAsDataURL(imagenInput.files[0]);
-        } else {
-            historial.push({ monto: monto, tipo: tipoPago, fecha: fecha, imagen: null });
-            localStorage.setItem('historial_finanzas', JSON.stringify(historial));
-            limpiarYRecargarFinanzas();
+            imagenBase64 = await leerArchivoComoBase64(imagenInput.files[0]);
         }
-    }
 
-    function limpiarYRecargarFinanzas() {
-        document.getElementById('montoInput').value = '';
-        document.getElementById('imagenInput').value = '';
-        cargarDatosGuardados();
-    }
+        const fecha = new Date().toLocaleDateString('es-MX');
 
-    function eliminarFinanza(index) {
-        let historial = JSON.parse(localStorage.getItem('historial_finanzas')) || [];
-        if (confirm('¿Estás seguro de que deseas eliminar este registro económico?')) {
-            historial.splice(index, 1);
-            localStorage.setItem('historial_finanzas', JSON.stringify(historial));
-            cargarDatosGuardados();
+        const { error } = await _supabase
+            .from('historial_finanzas')
+            .insert([{
+                monto: monto,
+                tipo: tipoPago,
+                fecha: fecha,
+                imagen: imagenBase64
+            }]);
+
+        btnSubmit.disabled = false;
+
+        if (error) {
+            console.error('Error al registrar finanza:', error);
+            alert('No se pudo registrar la contribución económica en Supabase.');
+            return;
         }
+
+        montoInput.value = '';
+        imagenInput.value = '';
+        await cargarDatosGuardados();
+        alert('¡Contribución económica registrada con éxito!');
     }
 
-    // --- CARGAR DATOS AL ABRIR LA PÁGINA ---
-    function cargarDatosGuardados() {
-        // 1. Cargar tarjetas de artículos y actualizar barras con los totales guardados
+    async function eliminarFinanza(idRegistro) {
+        if (!confirm('¿Estás seguro de que deseas eliminar este registro económico?')) {
+            return;
+        }
+
+        const { error } = await _supabase
+            .from('historial_finanzas')
+            .delete()
+            .eq('id', idRegistro);
+
+        if (error) {
+            console.error('Error al eliminar finanza:', error);
+            alert('No se pudo eliminar el registro económico en Supabase.');
+            return;
+        }
+
+        await cargarDatosGuardados();
+    }
+
+    // --- CARGAR DATOS DESDE SUPABASE ---
+    async function cargarDatosGuardados() {
+        // 1. Obtener historial de especie desde Supabase
+        const { data: historialEspecie, error: errEspecie } = await _supabase
+            .from('historial_especie')
+            .select('*')
+            .order('id', { ascending: false });
+
+        const listaEspecie = (!errEspecie && historialEspecie) ? historialEspecie : [];
+
+        // Sumar acumulados por id_ref
+        const acumuladosPorId = {};
+        listaEspecie.forEach(item => {
+            const ref = item.id_ref;
+            acumuladosPorId[ref] = (acumuladosPorId[ref] || 0) + (Number(item.cantidad) || 0);
+        });
+
+        // Actualizar tarjetas y barras de progreso
         document.querySelectorAll('.item-card').forEach(card => {
             const id = card.dataset.id;
             const meta = parseFloat(card.dataset.meta);
-            const totalGuardado = parseFloat(localStorage.getItem('especie_' + id)) || 0;
+            const totalGuardado = acumuladosPorId[id] || 0;
 
-            let porcentaje = (totalGuardado / meta) * 100;
+            let porcentaje = meta > 0 ? (totalGuardado / meta) * 100 : 0;
             if (porcentaje > 100) porcentaje = 100;
 
             const barra = card.querySelector('.progress-bar');
@@ -1188,55 +1248,63 @@
             texto.textContent = `${totalGuardado} / ${meta} (${Math.round(porcentaje)}%)`;
         });
 
-        // 2. Cargar tabla del historial de especie
-        let historialEspecie = JSON.parse(localStorage.getItem('historial_especie')) || [];
+        // Renderizar tabla del historial de especie
         const tbodyEspecie = document.querySelector('#tablaHistorialEspecie tbody');
         tbodyEspecie.innerHTML = '';
 
-        if (historialEspecie.length === 0) {
+        if (listaEspecie.length === 0) {
             tbodyEspecie.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b;">No hay registros en especie aún.</td></tr>';
+        } else {
+            listaEspecie.forEach(item => {
+                const row = document.createElement('tr');
+                const articuloEscapado = String(item.articulo).replace(/'/g, "\\'");
+                row.innerHTML = `
+                    <td><strong>${item.articulo}</strong></td>
+                    <td>+ ${item.cantidad}</td>
+                    <td>${item.fecha}</td>
+                    <td><button class="btn-delete" onclick="eliminarEntradaEspecie(${item.id}, ${item.cantidad}, '${articuloEscapado}')">Eliminar</button></td>
+                `;
+                tbodyEspecie.appendChild(row);
+            });
         }
 
-        historialEspecie.forEach((item, index) => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td><strong>${item.articulo}</strong></td>
-                <td>+ ${item.cantidad}</td>
-                <td>${item.fecha}</td>
-                <td><button class="btn-delete" onclick="eliminarEntradaEspecie(${index})">Eliminar</button></td>
-            `;
-            tbodyEspecie.appendChild(row);
-        });
+        // 2. Obtener historial y finanzas de dinero desde Supabase
+        const { data: historialDinero, error: errFinanzas } = await _supabase
+            .from('historial_finanzas')
+            .select('*')
+            .order('id', { ascending: false });
 
-        // 3. Cargar historial y finanzas de dinero
-        let historialDinero = JSON.parse(localStorage.getItem('historial_finanzas')) || [];
+        const listaDinero = (!errFinanzas && historialDinero) ? historialDinero : [];
         let totalDinero = 0;
         const tbodyDinero = document.querySelector('#tablaFinanzas tbody');
         tbodyDinero.innerHTML = '';
 
-        if (historialDinero.length === 0) {
+        if (listaDinero.length === 0) {
             tbodyDinero.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">No hay registros económicos aún.</td></tr>';
+        } else {
+            listaDinero.forEach(item => {
+                const montoNum = Number(item.monto) || 0;
+                totalDinero += montoNum;
+                const row = document.createElement('tr');
+                const imgHTML = item.imagen
+                    ? `<img src="${item.imagen}" class="proof-thumb" onclick="window.open(this.src)" title="Ver imagen">`
+                    : 'Sin imagen';
+
+                row.innerHTML = `
+                    <td>$${montoNum.toFixed(2)}</td>
+                    <td>${item.tipo}</td>
+                    <td>${item.fecha}</td>
+                    <td>${imgHTML}</td>
+                    <td><button class="btn-delete" onclick="eliminarFinanza(${item.id})">Eliminar</button></td>
+                `;
+                tbodyDinero.appendChild(row);
+            });
         }
-
-        historialDinero.forEach((item, index) => {
-            totalDinero += item.monto;
-            const row = document.createElement('tr');
-            let imgHTML = item.imagen ? `<img src="${item.imagen}" class="proof-thumb" onclick="window.open(this.src)" title="Ver imagen">` : 'Sin imagen';
-
-            row.innerHTML = `
-                <td>$${item.monto.toFixed(2)}</td>
-                <td>${item.tipo}</td>
-                <td>${item.fecha}</td>
-                <td>${imgHTML}</td>
-                <td><button class="btn-delete" onclick="eliminarFinanza(${index})">Eliminar</button></td>
-            `;
-            tbodyDinero.appendChild(row);
-        });
 
         document.getElementById('totalDinero').textContent = totalDinero.toFixed(2);
     }
 
-    window.onload = cargarDatosGuardados;
+    window.addEventListener('DOMContentLoaded', cargarDatosGuardados);
 </script>
 
 </body>
